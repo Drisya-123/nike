@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corrected Nike UI</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+
+/* ------------------ FIRST NAV ------------------ */
+.nav-jordan {
+    background: rgb(241, 243, 244);
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    justify-content: space-between;
+}
+
+.nav-jordan img {
+    height: 40px;
+}
+
+.nav-jordan .nav-link {
+    color: black !important;
+    margin-left: 15px;
+}
+
+
+/* ------------------ SECOND NAV (NIKE) ------------------ */
+.nav-nike {
+    background: white;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    margin-top: 10px;
+    position: relative;
+}
+
+.nav-nike img {
+    height: 45px;
+}
+
+/* center menu */
+.nav-links {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 25px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    font-weight: 500;
+    color: black !important;
+}
+
+/* right actions */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-actions input {
+    width: 180px;
+}
+
+/* ------------------ MEGA MENU ------------------ */
+.dropdown:hover .mega-menu {
+    display: block;
+}
+
+.mega-menu {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: 100vw;
+    background: #fff;
+    padding: 40px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+    border-top: 1px solid #eee;
+    z-index: 1000;
+}
+
+.mega-title {
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.mega-menu a {
+    display: block;
+    color: #444;
+    text-decoration: none;
+    padding: 3px 0;
+    font-size: 14px;
+}
+
+.dropdown {
+    position: static;
+}
+
+
+/* ------------------ OFFER BAR ------------------ */
+.nav-plane {
+    background: rgb(241, 243, 244);
+    padding: 12px 0;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.filter-box {
+        width:100%;
+        background-color: white; 
+        padding: 15px 20px;
+        border-radius: 8px;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .filter-box h3 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .controls {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+    }
+
+    .toggle-filter {
+        cursor: pointer;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+    }
+
+    .toggle-filter img {
+        width: 16px;
+        height: 16px;
+    }
+
+    /* Dropdown Container */
+    .sort-dropdown {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .dropdown-btn {
+        cursor: pointer;
+        background: none;
+        border: none;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    /* Dropdown Menu */
+    .dropdown-menu {
+        display: none;
+        position: absolute;
+        right: 0;
+        top: 30px;
+        background: white;
+        list-style: none;
+        padding: 10px 0;
+        margin: 0;
+        width: 160px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        border-radius: 5px;
+        z-index: 10;
+    }
+
+    .dropdown-menu li {
+        padding: 8px 15px;
+        cursor: pointer;
+    }
+
+    .dropdown-menu li:hover {
+        background-color: #eee;
+    }
+/* ------------------ SIDEBAR ------------------ */
+.sidebar-box {
+    width: 300px;
+    height: 500px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.sidebar-box a {
+    display: block;
+    padding: 10px;
+    margin-bottom: 6px;
+    background: white;
+    text-decoration: none;
+    color: black;
+    border-radius: 5px;
+}
+
+
+/* ------------------ FILTER SYSTEM ------------------ */
+.toggle-box {
+    display: none;
+}
+
+.filter-title {
+    display: flex;
+    justify-content: space-between;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 6px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.filter-title::after {
+    content: "►";
+    transition: 0.3s;
+}
+
+.toggle-box:checked + .filter-title::after {
+    transform: rotate(90deg);
+}
+
+.options {
+    margin-top: 10px;
+    padding-left: 10px;
+    display: none;
+}
+
+.toggle-box:checked ~ .options {
+    display: block;
+}
+
+/* ------------------ COLOR FILTER ------------------ */
+.options-container {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);   /* 3 per row */
+    gap: 15px;
+    margin-top: 12px;
+    padding-left: 5px;
+}
+
+.toggle-box:checked ~ .options-container {
+    max-height: 500px;
+}
+
+.color-option input {
+    display: none;
+}
+
+.color-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    width: 70px;
+}
+
+.circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 3px #888;
+}
+
+.color-option input:checked + .circle {
+    border: 3px solid black;
+}
+
+.color-name {
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ------------------ FIRST NAV ------------------ -->
+<div class="nav-jordan">
+    <div><img src="jordan1.png"></div>
+    <ul class="nav">
+        <li class="nav-item"><a class="nav-link" href="#">Find a Store</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Help</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Join Us</a></li>
+        <li class="nav-item"><a class="nav-link disabled">Sign In</a></li>
+    </ul>
+</div>
+
+
+<!-- ------------------ SECOND NAV ------------------ -->
+<div class="nav-nike">
+    <img src="nike.png">
+
+    <ul class="nav-links">
+
+        <!-- Mega Menu -->
+        <li class="nav-item dropdown position-static">
+            <a class="nav-link" href="#">New & Featured</a>
+
+            <div class="mega-menu">
+                <div class="container-fluid">
+                    <div class="row">
+
+                        <div class="col-md-3">
+                            <div class="mega-title">Featured</div>
+                            <a href="#">New & Upcoming Drops</a>
+                            <a href="#">New Arrivals</a>
+                            <a href="#">Bestsellers</a>
+                            <a href="#">SNKRS Launch Calendar</a>
+                            <a href="#">Nike By You</a>
+                            <a href="#">Jordan</a>
+                            <a href="#">LeBron James</a>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="mega-title">Trending</div>
+                            <a href="#">Ready for the Cold</a>
+                            <a href="#">More Colours, More Running</a>
+                            <a href="#">Vomero Premium</a>
+                            <a href="#">What's Trending</a>
+                            <a href="#">24/7 Collection</a>
+                            <a href="#">Retro Running</a>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="mega-title">Shop Icons</div>
+                            <a href="#">Air Force 1</a>
+                            <a href="#">Air Jordan 1</a>
+                            <a href="#">Air Max</a>
+                            <a href="#">Dunk</a>
+                            <a href="#">Cortez</a>
+                            <a href="#">Pegasus</a>
+                            <a href="#">Vomero</a>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="mega-title">Shop By Sport</div>
+                            <a href="#">Running</a>
+                            <a href="#">Basketball</a>
+                            <a href="#">Football</a>
+                            <a href="#">Gym & Training</a>
+                            <a href="#">Tennis</a>
+                            <a href="#">Yoga</a>
+                            <a href="#">Skateboarding</a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </li>
+
+        <li class="nav-item"><a class="nav-link" href="#">Women</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Kids</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Sale</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">SNKRS</a></li>
+
+    </ul>
+
+    <div class="nav-actions">
+        <input class="form-control" type="search" placeholder="Search">
+        <i class="bi bi-heart fs-4"></i>
+        <i class="bi bi-bag fs-4"></i>
+    </div>
+</div>
+
+
+<!-- ------------------ PROMO BAR ------------------ -->
+<div class="nav-plane">
+     <span>10% Import Tax Reduction Discount with code:<br> <strong>GEARUP</strong></span>
+    <span>Terms & Conditions.</span>
+</div>
+
+<div class="filter-box">
+    <h3>Shoes (3242)</h3>
+
+    <div class="controls">
+
+        <!-- Your image added here -->
+        <span class="toggle-filter" id="toggleFilter">
+          
+            Hide Filter
+             <img src="zoom.png" alt="filter">
+        </span>
+
+        <div class="sort-dropdown">
+            <span class="sort-label">Sorted by</span>
+            <button class="dropdown-btn" id="dropBtn">▼</button>
+
+            <ul class="dropdown-menu" id="menu">
+                <li>Featured</li>
+                <li>Newest</li>
+                <li>Price: High-Low</li>
+                <li>Price: Low-High</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Show / Hide Filter Toggle
+    const toggle = document.getElementById("toggleFilter");
+
+    toggle.addEventListener("click", () => {
+        const isHide = toggle.textContent.includes("Hide");
+        const text = isHide ? "Show Filter" : "Hide Filter";
+
+        // USE YOUR SAME IMAGE PATH HERE
+        toggle.innerHTML = `
+            <img src="zoom.png" alt="filter">
+            ${text}
+        `;
+    });
+
+    // Dropdown Toggle
+    const dropBtn = document.getElementById("dropBtn");
+    const menu = document.getElementById("menu");
+
+    dropBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        menu.style.display = menu.style.display === "block" ? "none" : "block";
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener("click", () => {
+        menu.style.display = "none";
+    });
+</script>
+<!-- ------------------ SIDEBAR ------------------ -->
+<div class="sidebar-box">
+
+    <a href="#">Lifestyle</a>
+    <a href="#">Jordan</a>
+    <a href="#">Running</a>
+    <a href="#">Basketball</a>
+    <a href="#">Training</a>
+    <a href="#">Football</a>
+    <a href="#">Skateboarding</a>
+    <a href="#">Golf</a>
+    <a href="#">Nike By You</a>
+
+    <!-- Gender Filter -->
+    <div class="filter-group">
+        <input type="checkbox" class="toggle-box" id="gender-toggle">
+        <label for="gender-toggle" class="filter-title">Gender</label>
+
+        <div class="options">
+            <label><input type="checkbox"> Men</label><br>
+            <label><input type="checkbox"> Women</label>
+        </div>
+    </div>
+
+    <!-- Kids -->
+    <div class="filter-group">
+        <input type="checkbox" class="toggle-box" id="kids-toggle">
+        <label for="kids-toggle" class="filter-title">Kids</label>
+
+        <div class="options">
+            <label><input type="checkbox"> Boys</label><br>
+            <label><input type="checkbox"> Girls</label>
+        </div>
+    </div>
+
+    <!-- Shop By Price -->
+    <div class="filter-group">
+        <input type="checkbox" class="toggle-box" id="price-toggle">
+        <label for="price-toggle" class="filter-title">Shop By Price</label>
+
+        <div class="options">
+            <label><input type="checkbox"> Under ₹2,500</label>
+            <label><input type="checkbox"> ₹2,501–₹7,500</label>
+            <label><input type="checkbox"> ₹7,501–₹12,999</label>
+            <label><input type="checkbox"> Over ₹13,000</label>
+        </div>
+    </div>
+
+    <!-- Color Filter -->
+    <div class="filter-group">
+        <input type="checkbox" class="toggle-box" id="colour-toggle">
+        <label for="colour-toggle" class="filter-title">Colour</label>
+
+        <div class="options-container">
+
+            <label class="color-option">
+                <input type="radio" name="colour">
+                <span class="circle" style="background:black;"></span>
+                <span class="color-name">Black</span>
+            </label>
+
+            <label class="color-option">
+                <input type="radio" name="colour">
+                <span class="circle" style="background:blue;"></span>
+                <span class="color-name">Blue</span>
+            </label>
+
+            <label class="color-option">
+                <input type="radio" name="colour">
+                <span class="circle" style="background:brown;"></span>
+                <span class="color-name">Brown</span>
+            </label>
+
+            <label class="color-option">
+                <input type="radio" name="colour">
+                <span class="circle" style="background:orange;"></span>
+                <span class="color-name">Orange</span>
+            </label>
+
+            <label class="color-option">
+                <input type="radio" name="colour">
+                <span class="circle" style="background:pink;"></span>
+                <span class="color-name">Pink</span>
+            </label>
+
+            <label class="color-option">
+                <input type="radio" name="colour">
+                <span class="circle" style="background:purple;"></span>
+                <span class="color-name">Purple</span>
+            </label>
+
+            <label class="color-option">
+                <input type="radio" name="colour">
+                <span class="circle" style="background:red;"></span>
+                <span class="color-name">Red</span>
+            </label>
+
+            <label class="color-option">
+                <input type="radio" name="colour">
+                <span class="circle" style="background:white;"></span>
+                <span class="color-name">White</span>
+            </label>
+
+        </div>
+    </div>
+<div class="filter-group">
+        <input type="checkbox" class="toggle-box" id="height-toggle">
+        <label for="height-toggle" class="filter-title">Shoe Height</label>
+        <div class="options">
+            <label><input type="checkbox"> Low Top</label><br>
+            <label><input type="checkbox">Mid Top</label><br>
+             <label><input type="checkbox">High Top</label>
+        </div>
+    </div>
+<div class="filter-group">
+        <input type="checkbox" class="toggle-box" id="Brand-toggle">
+        <label for="Brand-toggle" class="filter-title">Brand</label>
+        <div class="options">
+            <label><input type="checkbox">Nike Sports Wear</label><br>
+            <label><input type="checkbox">Jordan</label><br>
+             <label><input type="checkbox">Nike By You<label><input type="checkbox">Mid Top</label><br>
+             
+             <label><input type="checkbox">NikeLab</label><br>
+             <label><input type="checkbox">ACG</label>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filter with Colours - 3 per row</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.sidebar {
+    width: 250px;
+    background: #f5f5f5;
+    padding: 20px;
+    height: 100vh;
+    border-right: 1px solid #ccc;
+}
+
+.sidebar h2 {
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+.filter-group {
+    margin-bottom: 20px;
+}
+
+/* Hide default radio buttons */
+.color-option input {
+    display: none;
+}
+
+/* Circle style */
+.circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 3px #888;
+    display: inline-block;
+}
+
+/* Selected state */
+.color-option input:checked + .circle {
+    border: 3px solid #000;
+}
+
+/* Color options layout: 3 per row */
+.options-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+    justify-content: flex-start; /* Align start, change to center if desired */
+}
+
+.color-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    width: 70px; /* 3 per row */
+}
+
+/* Color name below circle */
+.color-name {
+    font-size: 12px;
+    margin-top: 4px;
+    text-align: center;
+}
+
+/* Dropdown functionality using checkbox hack */
+.toggle-box {
+    display: none;
+}
+
+.filter-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 6px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.filter-title::after {
+    content: "►";
+    transition: transform 0.3s;
+}
+
+.toggle-box:checked + .filter-title::after {
+    transform: rotate(90deg);
+}
+
+.toggle-box:checked ~ .options-container {
+    max-height: 500px;
+    overflow: visible;
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Shoes (3107)</h2>
+
+    <!-- COLOUR FILTER SECTION -->
+    <div class="filter-group">
+        <input type="checkbox" class="toggle-box" id="colour-toggle">
+        <label for="colour-toggle" class="filter-title">Colour</label>
+
+        <div class="options-container">
+            <label class="color-option">
+                <input type="radio" name="colour">
+                <span class="circle" style="background: black;"></span>
+                <span class="color-name">Black</span>
+            </label>
+
+            <label class="color-option">
+                <input type="radio" name="colour">
+                <span class="circle" style="background: rgb(73, 9, 235);"></span>
+                <span class="color-name">Blue</span>
+            </label>
+
+            <label class="color-option">
+                <input type="radio" name="colour">
+                <span class="circle" style="background: rgb(142, 47, 47);"></span>
+                <span class="color-name">Brown</span>
+            </label>
+
+            <label class="color-option">
+                <input type="radio" name="colour">
+                <span class="circle" style="background: orange;"></span>
+                <span class="color-name">Orange</span>
+            </label>
+
+            <label class="color-option">
+                <input type="radio" name="colour">
+                <span class="circle" style="background: rgb(255, 0, 140);"></span>
+                <span class="color-name">pink</span>
+            </label>
+
+            <label class="color-option">
+                <input type="radio" name="colour">
+                <span class="circle" style="background: rgb(165, 42, 163);"></span>
+                <span class="color-name">Purple</span>
+            </label>
+
+            <label class="color-option">
+                <input type="radio" name="colour">
+                <span class="circle" style="background: rgb(232, 5, 28);"></span>
+                <span class="color-name">Red</span>
+            </label>
+
+            <label class="color-option">
+                <input type="radio" name="colour">
+                <span class="circle" style="background: rgb(237, 234, 237);"></span>
+                <span class="color-name"></span>
+            </label>
+
+           
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nike Shoes | Nike IN</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        /* ---------------- TOP NAV ---------------- */
+        .nav-jordan {
+            background: #f1f3f4;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            font-size: 12px;
+        }
+        .nav-jordan img { height: 20px; }
+        .nav-jordan a { text-decoration: none; font-weight: 500; cursor: pointer; color: #000; }
+
+        /* ---------------- NIKE NAV ---------------- */
+        .navbar-brand img { height: 60px; padding-left: 20px; }
+        .nav-link { font-weight: 500; color: #000 !important; }
+
+        /* PROMO */
+        .nav-plane {
+            background: #f1f3f4;
+            padding: 10px;
+            text-align: center;
+            font-size: 14px;
+        }
+.nav-item.dropdown.show .mega-menu{display:block}
+.mega-title{font-weight:700;margin-bottom:10px}
+.mega-menu a{
+    display:block;
+    color:#000;
+    text-decoration:none;
+    font-size:14px;
+    margin-bottom:6px;
+}
+.mega-menu a:hover{text-decoration:underline}
+
+        /* FILTER BAR */
+        .filter-box {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 99;
+        }
+
+        /* MAIN LAYOUT */
+        .main-container {
+            display: flex;
+            gap: 20px;
+            padding: 0 40px;
+            transition: all 0.3s ease;
+        }
+
+        /* SIDEBAR HIDE LOGIC */
+        .sidebar-box {
+            width: 260px;
+            transition: all 0.3s ease;
+            overflow-x: hidden;
+            overflow-y: auto;
+            max-height: 80vh;
+        }
+        
+        .sidebar-hidden .sidebar-box {
+            width: 0;
+            margin-right: -20px;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .cat-link {
+            display: block;
+            color: #000;
+            text-decoration: none;
+            padding: 4px 0;
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        /* FILTER SYSTEM */
+        .filter-group { border-top: 1px solid #ebebeb; padding: 15px 0; }
+        .toggle-box { display: none; }
+        .filter-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .filter-title::after { content: "\F282"; font-family: "bootstrap-icons"; font-size: 12px; }
+        
+        .options { display: none; padding-top: 15px; }
+        .toggle-box:checked ~ .options { display: block; }
+
+        /* COLOUR FILTER */
+        .options-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .circle {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            margin: 0 auto 5px;
+            border: 1px solid #ddd;
+        }
+
+        /* PRODUCT GRID */
+        .product-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            align-content: start;
+        }
+
+        .card { border: none; height: auto !important; }
+        .card-img-top { 
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover; 
+            background: #f6f6f6; 
+        }
+        .card-body { padding: 12px 0; }
+        .card-title { font-weight: 600; font-size: 15px; margin-bottom: 0; }
+
+        #filterToggleButton { cursor: pointer; user-select: none; }
+
+        @media(max-width:768px){
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-jordan, .sidebar-box { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="nav-jordan">
+    <img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/37/Jumpman_logo.svg/1200px-Jumpman_logo.svg.png" alt="Jordan">
+    <div>
+        <a class="me-3">Find a Store</a> |
+        <a class="mx-3">Help</a> |
+        <a class="mx-3">Join Us</a> |
+        <a class="ms-3">Sign In</a>
+    </div>
+</div>
+
+<nav class="navbar navbar-expand-lg bg-white border-bottom">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand" href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="Nike"></a>
+        <div class="collapse navbar-collapse" id="nikeNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="#">New & Featured</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Men</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Women</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Kids</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Sale</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-3">
+                <i class="bi bi-heart fs-4"></i>
+                <i class="bi bi-bag fs-4"></i>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="nav-plane">10% Import Tax Reduction Discount — <b>GEARUP</b></div>
+
+<div class="filter-box">
+    <h4>Shoes (3242)</h4>
+    <div class="d-flex gap-4 align-items-center">
+        <span id="filterToggleButton">
+            <span id="filterText">Hide Filters</span> <i class="bi bi-sliders"></i>
+        </span>
+        <span>Sort By <i class="bi bi-chevron-down"></i></span>
+    </div>
+</div>
+
+<div class="main-container" id="layoutContainer">
+
+    <div class="sidebar-box">
+        <div class="mb-4">
+            <a href="#" class="cat-link">Lifestyle</a>
+            <a href="#" class="cat-link">Jordan</a>
+            <a href="#" class="cat-link">Running</a>
+            <a href="#" class="cat-link">Basketball</a>
+            <a href="#" class="cat-link">Training & Gym</a>
+        </div>
+
+        <div class="filter-group">
+            <input class="toggle-box" id="gender" type="checkbox" checked>
+            <label class="filter-title" for="gender">Gender</label>
+            <div class="options">
+                <label class="d-flex align-items-center gap-2 mb-2"><input type="checkbox"> Men</label>
+                <label class="d-flex align-items-center gap-2 mb-2"><input type="checkbox"> Women</label>
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <input class="toggle-box" id="colour" type="checkbox" checked>
+            <label class="filter-title" for="colour">Colour</label>
+            <div class="options">
+                <div class="options-container text-center small">
+                    <div><div class="circle" style="background:black"></div>Black</div>
+                    <div><div class="circle" style="background:blue"></div>Blue</div>
+                    <div><div class="circle" style="background:white"></div>White</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <input type="checkbox" class="toggle-box" id="height-toggle">
+            <label for="height-toggle" class="filter-title">Shoe Height</label>
+            <div class="options">
+                <label><input type="checkbox"> Low Top</label><br>
+                <label><input type="checkbox"> Mid Top</label><br>
+                <label><input type="checkbox"> High Top</label>
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <input type="checkbox" class="toggle-box" id="collection-toggle" checked>
+            <label for="collection-toggle" class="filter-title">Collection</label>
+            <div class="options">
+                <label><input type="checkbox"> Nike Motiva</label><br>
+                <label><input type="checkbox"> Nike P-6000</label><br>
+                <label><input type="checkbox"> Nike V2K</label><br>
+                <label><input type="checkbox"> Winflo</label><br>
+
+                <div id="moreCollection" style="display:none;">
+                    <label><input type="checkbox"> Nike GT Series</label><br>
+                    <label><input type="checkbox"> Foamposite</label><br>
+                    <label><input type="checkbox"> Zoom Series</label><br>
+                </div>
+
+                <span id="collectionToggleBtn" style="color:#000; cursor:pointer; font-weight:600; margin-top:8px; display:inline-block;">
+                    More +
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-grid">
+        <div class="card">
+            <img src="items1.avif" class="card-img-top" alt="Product">
+            <div class="card-body">
+                <h6 class="text-danger mb-1">Bestseller</h6>
+                <div class="card-title">Air Jordan 1 Low</div>
+                <p class="text-muted mb-0 small">Men's Shoes</p>
+                <b>MRP : ₹8,295.00</b>
+            </div>
+        </div>
+        <div class="card">
+            <img src="items1.avif" class="card-img-top" alt="Product">
+            <div class="card-body">
+                <h6 class="text-danger mb-1">Bestseller</h6>
+                <div class="card-title">Air Jordan 1 Low</div>
+                <p class="text-muted mb-0 small">Men's Shoes</p>
+                <b>MRP : ₹8,295.00</b>
+            </div>
+        </div>
+        <div class="card">
+            <img src="items3.avif" class="card-img-top" alt="Product">
+            <div class="card-body">
+                <h6 class="text-danger mb-1">Just In</h6>
+                <div class="card-title">Nike Air Force 1 '07</div>
+                <p class="text-muted mb-0 small">Men's Shoes</p>
+                <b>MRP : ₹7,495.00</b>
+            </div>
+        </div>
+        <div class="card">
+            <img src="items3.avif" class="card-img-top" alt="Product">
+            <div class="card-body">
+                <h6 class="text-danger mb-1">Just In</h6>
+                <div class="card-title">Nike Air Force 1 '07</div>
+                <p class="text-muted mb-0 small">Men's Shoes</p>
+                <b>MRP : ₹7,495.00</b>
+            </div>
+        </div>
+        <div class="card">
+            <img src="items3.avif" class="card-img-top" alt="Product">
+            <div class="card-body">
+                <h6 class="text-danger mb-1">Just In</h6>
+                <div class="card-title">Nike Air Force 1 '07</div>
+                <p class="text-muted mb-0 small">Men's Shoes</p>
+                <b>MRP : ₹7,495.00</b>
+            </div>
+        </div>
+        <div class="card">
+            <img src="items6.avif" class="card-img-top" alt="Product">
+            <div class="card-body">
+                <div class="card-title">Nike Dunk Low</div>
+                <p class="text-muted mb-0 small">Men's Shoes</p>
+                <b>MRP : ₹8,295.00</b>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="bg-black text-white p-5 mt-5 text-center">
+    <p class="small text-muted">© 2026 Nike, Inc. All rights reserved</p>
+</footer>
+
+<script>
+    // 1. Sidebar Hide/Show Logic
+    const filterBtn = document.getElementById('filterToggleButton');
+    const layoutContainer = document.getElementById('layoutContainer');
+    const filterText = document.getElementById('filterText');
+
+    filterBtn.addEventListener('click', () => {
+        layoutContainer.classList.toggle('sidebar-hidden');
+        filterText.textContent = layoutContainer.classList.contains('sidebar-hidden') ? "Show Filters" : "Hide Filters";
+    });
+
+    // 2. More/Less Logic for Collection
+    const collBtn = document.getElementById('collectionToggleBtn');
+    const collContent = document.getElementById('moreCollection');
+
+    collBtn.addEventListener('click', () => {
+        if (collContent.style.display === "none" || collContent.style.display === "") {
+            collContent.style.display = "block";
+            collBtn.textContent = "Less −";
+        } else {
+            collContent.style.display = "none";
+            collBtn.textContent = "More +";
+        }
+    });
+</script>
+
+</body>
+</html>
